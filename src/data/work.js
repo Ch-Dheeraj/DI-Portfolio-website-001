@@ -56,12 +56,6 @@ export const selectedWork = [
     sub: 'CONNECT SRMAP & UniTex',
     tags: ['Student Information', 'Connection Platform', 'Social Media Channels']
   },
-  {
-    id: 'gaming',
-    title: 'Singularity Lab SRMAP',
-    sub: 'Research & Innovation Ecosystem',
-    tags: ['Research Ecosystem', 'Microsoft Support', 'Game QA & Design']
-  }
 ];
 
 export const projectXDetails = {
@@ -159,12 +153,6 @@ export const creativeStudioDetails = {
 
 export const communitiesPlatforms = {
   title: 'Communities & Platforms',
-  connectSrmap: {
-    title: 'CONNECT SRMAP',
-    subtitle: 'Student Information & Connection Platform',
-    description: 'A digital platform built to help students stay informed, discover opportunities, access important resources, and strengthen collaboration within the university community. Driven by active social media channels, targeted meme pages, and channel communities reaching over 12.6k users to drive continuous organic engagement.',
-    tags: ['Product Design', 'UI/UX Design', 'Operations', 'Community Building', 'Platform Planning', 'Social Media Channels', 'Meme Pages', 'Channel Communities']
-  },
   uniTex: {
     title: 'UniTex',
     subtitle: 'Student Community Platform',
@@ -173,19 +161,6 @@ export const communitiesPlatforms = {
   }
 };
 
-export const gamingDetails = {
-  title: 'Gaming & Interactive Experiences',
-  singularityLab: {
-    title: 'Singularity Lab',
-    briefing: 'Singularity Student Lab SRMAP is a student-driven research and innovation ecosystem at SRM University AP, established in 2025. Supported by the CSE Department and SEAS, the lab bridges academic learning and real-world tech, earning multiple national hackathon wins and early patents. Within this ecosystem, my contributions focused on leading gameplay QA testing, character mechanics, and design validation.',
-    description: 'Focusing on the gaming division, I coordinated playtesting, game design validation, QA testing, and player experience design for projects supported by Microsoft and industry partners. I helped translate player feedback into actionable design iterations, verifying level playability, character controls, and mechanical feel.',
-    tags: [
-      'Game Design', 'Game Production', 'Character Design', 'Level Design', 'Player Experience Design',
-      'Creative Direction', 'Game Testing', 'Quality Assurance', 'Gameplay Validation', 'User Testing',
-      'Manual Testing', 'Bug Reporting'
-    ]
-  }
-};
 
 export const expertiseCategories = [
   {
@@ -217,11 +192,6 @@ export const expertiseCategories = [
     id: 'creative-brand',
     title: 'Creative, Branding & Content',
     skills: ['Creative Direction', 'Brand Strategy', 'Graphic Design', 'Visual Communication', 'Podcast Production', 'Content Strategy']
-  },
-  {
-    id: 'gaming',
-    title: 'Gaming & Interactive Experiences',
-    skills: ['Game Design', 'Level Design', 'Player Experience Design', 'Gameplay Testing & Validation']
   },
   {
     id: 'community-events',

@@ -23,7 +23,6 @@ import { ProjectXSection } from './components/work/ProjectXSection.jsx';
 import { HomeOfLeadersSection } from './components/work/HomeOfLeadersSection.jsx';
 import { CreativeStudioSection } from './components/work/CreativeStudioSection.jsx';
 import { CommunitiesPlatformsSection } from './components/work/CommunitiesPlatformsSection.jsx';
-import { GamingSection } from './components/work/GamingSection.jsx';
 
 // Expertise
 import { ExpertiseSection } from './components/expertise/ExpertiseSection.jsx';
@@ -34,7 +33,7 @@ import { ContactSection } from './components/contact/ContactSection.jsx';
 // ─── Section IDs for IntersectionObserver ────────────────────
 const SECTIONS = [
   'home', 'about', 'selected-work', 'project-x', 'home-of-leaders', 
-  'creative-studio', 'communities-platforms', 'gaming', 'expertise', 'contact'
+  'creative-studio', 'communities-platforms', 'expertise', 'contact'
 ];
 
 export default function App() {
@@ -130,10 +129,7 @@ export default function App() {
         {/* 7. Communities & Platforms */}
         <CommunitiesPlatformsSection />
 
-        {/* 8. Gaming (Singularity Lab SRMAP) */}
-        <GamingSection />
-
-        {/* 9. Expertise */}
+        {/* 8. Expertise */}
         <ExpertiseSection />
 
         {/* 10. Contact */}

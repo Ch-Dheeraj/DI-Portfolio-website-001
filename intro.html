@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[PORTFOLIO] — Intro</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#dde0e8;}
+body{font-family:'JetBrains Mono',monospace;color:#000;}
+
+/* ── CORNER BRACKETS ── */
+.corner{position:fixed;width:28px;height:28px;z-index:500;pointer-events:none;}
+.corner.tl{top:16px;left:16px;border-top:1.5px solid #000;border-left:1.5px solid #000;}
+.corner.tr{top:16px;right:16px;border-top:1.5px solid #000;border-right:1.5px solid #000;}
+.corner.bl{bottom:16px;left:16px;border-bottom:1.5px solid #000;border-left:1.5px solid #000;}
+.corner.br{bottom:16px;right:16px;border-bottom:1.5px solid #000;border-right:1.5px solid #000;}
+
+/* ── SCREENS ── */
+.screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;}
+.screen.active{display:flex;}
+
+/* ══════════════════════════════════
+   SCREEN 0 — AUDIO GATE
+══════════════════════════════════ */
+#s0{flex-direction:column;gap:0;}
+.s0-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#000;margin-bottom:14px;}
+.s0-title{
+  font-size:18px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  background:linear-gradient(90deg,#d4435c,#c45500,#b09020,#307070);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:18px;
+}
+.s0-desc{font-size:10px;letter-spacing:.18em;color:#000;text-transform:uppercase;margin-bottom:6px;line-height:2;}
+.s0-btns{display:flex;gap:12px;margin-top:28px;}
+.s0-btn{
+  display:flex;align-items:center;gap:8px;
+  border:1px solid rgba(0,0,0,0.3);background:rgba(255,255,255,0.55);
+  padding:9px 26px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:.18em;color:#000;cursor:pointer;
+  transition:background .2s;text-transform:uppercase;
+}
+.s0-btn:hover{background:rgba(255,255,255,0.85);}
+
+/* ══════════════════════════════════
+   SCREEN 1 — INBOUND SIGNAL
+══════════════════════════════════ */
+#s1{align-items:stretch;justify-content:stretch;}
+.s1-inner{width:100%;height:100%;position:relative;}
+
+/* Trace panels */
+.trace{position:absolute;font-size:8.5px;letter-spacing:.1em;line-height:1.95;color:#000;max-width:510px;}
+#tr-a{top:48px;left:32px;}
+#tr-b{top:48px;right:32px;text-align:left;}
+#tr-c{bottom:40px;left:32px;max-width:490px;}
+#tr-d{bottom:40px;right:32px;display:flex;flex-direction:column;gap:4px;}
+.tr-hdr{font-size:9px;letter-spacing:.2em;font-weight:700;color:#000;margin-bottom:6px;text-transform:uppercase;}
+.tr-key{color:rgba(0,0,0,0.55);}
+.tr-hex{font-size:7.5px;letter-spacing:.08em;color:#000;}
+
+/* Center radar */
+#radar-wrap{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Center caption */
+#s1-cap{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  font-size:10px;letter-spacing:.28em;color:#000;text-transform:uppercase;white-space:nowrap;
+}
+
+/* ══════════════════════════════════
+   SCREEN 2 — USER AUTH
+══════════════════════════════════ */
+#s2{align-items:stretch;justify-content:stretch;}
+.s2-inner{width:100%;height:100%;position:relative;}
+
+/* Loading grid top-left */
+#s2-grid{
+  position:absolute;top:44px;left:32px;
+  display:grid;grid-template-columns:repeat(8,14px);gap:3px;
+}
+.sg{width:14px;height:14px;border:1px solid rgba(0,0,0,0.3);background:transparent;transition:background .2s;}
+.sg.lit{background:rgba(0,0,0,0.18);}
+
+/* Left text panel */
+#s2-left{position:absolute;top:180px;left:32px;font-size:10px;letter-spacing:.14em;color:#000;line-height:2;}
+.s2-title{font-size:13px;letter-spacing:.16em;font-weight:700;color:#000;margin-bottom:14px;text-transform:uppercase;}
+.s2-dim{color:rgba(0,0,0,0.5);}
+.s2-log{margin-top:14px;border-top:1px solid rgba(0,0,0,0.15);padding-top:12px;font-size:9px;letter-spacing:.13em;color:#000;line-height:2.1;}
+.s2-log-ok{font-size:11px;font-weight:700;color:#000;letter-spacing:.1em;margin-top:4px;}
+
+/* Center: Hexagon */
+#hex-wrap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+#hex-label{
+  position:absolute;top:-22px;left:50%;transform:translateX(-50%);
+  font-size:8px;letter-spacing:.25em;color:#000;text-transform:uppercase;white-space:nowrap;
+}
+
+/* Right: Progress ring */
+#ring-wrap{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;justify-content:center;
+}
+#ring-sec{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  font-size:8px;letter-spacing:.2em;color:#000;white-space:nowrap;
+}
+#ring-label{
+  position:absolute;text-align:center;pointer-events:none;
+}
+#ring-label .rl-main{font-size:10px;letter-spacing:.2em;font-weight:700;color:#000;text-transform:uppercase;}
+#ring-label .rl-sub{font-size:8px;letter-spacing:.12em;color:#000;margin-top:3px;opacity:.7;text-transform:uppercase;}
+#ring-label .rl-ready{font-size:8px;letter-spacing:.12em;color:#000;margin-top:2px;opacity:.6;text-transform:uppercase;}
+#ring-svg circle.track{fill:none;stroke:rgba(0,0,0,0.18);stroke-width:1.5;}
+#ring-svg circle.fill{
+  fill:none;stroke:#000;stroke-width:1.5;
+  stroke-dasharray:471;stroke-dashoffset:471;
+  stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:50% 50%;
+  transition:stroke-dashoffset 2.8s cubic-bezier(.22,.9,.23,1);
+}
+
+/* Right-side scatter dots */
+#s2-dots{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;}
+.sd-row{display:flex;gap:5px;}
+.sd{width:10px;height:10px;border:1px solid rgba(0,0,0,0.25);background:transparent;}
+
+/* ── GLOBAL ANIMS ── */
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes waveMove{to{transform:translateX(-100px)}}
+
+/* ── REPLAY ── */
+#replay{
+  display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  z-index:900;border:1px solid rgba(0,0,0,0.3);background:rgba(255,255,255,0.6);
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;
+  color:#000;padding:7px 20px;cursor:pointer;text-transform:uppercase;
+}
+</style>
+</head>
+<body>
+
+<!-- Corner brackets always visible -->
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<!-- ══ SCREEN 0: AUDIO GATE ══ -->
+<div class="screen active" id="s0">
+  <div style="text-align:center;">
+    <div class="s0-sub">// AUDIO·RX</div>
+    <div class="s0-title">OUTPUT ROUTING</div>
+    <div class="s0-desc">SELECT CHANNEL STATE TO INITIALIZE INTERFACE</div>
+    <div class="s0-desc">SCOPE: SFX · VOICE SYNTH · NO AMBIENT LOOP</div>
+    <div class="s0-btns">
+      <button class="s0-btn" id="btn-on">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        ON
+      </button>
+      <button class="s0-btn" id="btn-off">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        OFF
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 1: INBOUND SIGNAL ══ -->
+<div class="screen" id="s1">
+  <div class="s1-inner">
+
+    <!-- TRACE A (top-left) -->
+    <div class="trace" id="tr-a">
+      <div class="tr-hdr">TRACE·A</div>
+      <div id="ta-lines"></div>
+    </div>
+
+    <!-- TRACE B (top-right) -->
+    <div class="trace" id="tr-b">
+      <div class="tr-hdr">TRACE·B</div>
+      <div id="tb-lines"></div>
+    </div>
+
+    <!-- TRACE C (bottom-left) -->
+    <div class="trace" id="tr-c">
+      <div class="tr-hdr">TRACE·C</div>
+      <div id="tc-lines"></div>
+    </div>
+
+    <!-- TRACE D bar viz (bottom-right) -->
+    <div id="tr-d">
+      <svg id="bars-svg" width="200" height="110" viewBox="0 0 200 110"></svg>
+    </div>
+
+    <!-- CENTER RADAR -->
+    <div id="radar-wrap">
+      <svg width="280" height="280" viewBox="-140 -140 280 280">
+        <!-- Concentric circles -->
+        <circle r="128" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+        <circle r="90" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+        <circle r="55" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+        <circle r="22" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.2"/>
+        <!-- Cross hairs -->
+        <line x1="-128" y1="0" x2="128" y2="0" stroke="rgba(0,0,0,0.08)" stroke-width=".7"/>
+        <line x1="0" y1="-128" x2="0" y2="128" stroke="rgba(0,0,0,0.08)" stroke-width=".7"/>
+        <!-- Horizontal lines through middle -->
+        <line x1="-50" y1="0" x2="-22" y2="0" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+        <line x1="22" y1="0" x2="50" y2="0" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+        <line x1="0" y1="-50" x2="0" y2="-22" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+        <line x1="0" y1="22" x2="0" y2="50" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>
+        <!-- Tick marks -->
+        <g id="r-ticks"></g>
+        <!-- Rotating scan arm -->
+        <line id="scan-arm" x1="0" y1="0" x2="0" y2="-126" stroke="rgba(0,0,0,0.3)" stroke-width=".8"
+          style="transform-origin:0 0;animation:spin 4s linear infinite"/>
+        <!-- Small center dot -->
+        <circle r="3" fill="rgba(0,0,0,0.4)"/>
+      </svg>
+    </div>
+
+    <!-- Caption -->
+    <div id="s1-cap"><span id="s1-cap-txt"></span><span style="animation:blink .55s steps(1) infinite">|</span></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: USER AUTH ══ -->
+<div class="screen" id="s2">
+  <div class="s2-inner">
+
+    <!-- Loading grid (top-left) -->
+    <div id="s2-grid"></div>
+    <div style="position:absolute;top:175px;left:32px;font-size:8px;letter-spacing:.18em;color:rgba(0,0,0,0.5);text-transform:uppercase;">LOADING</div>
+
+    <!-- Left panel -->
+    <div id="s2-left">
+      <div class="s2-title"><span id="s2-title-txt"></span><span style="animation:blink .55s steps(1) infinite">|</span></div>
+      <div><span class="s2-dim">Locale:&nbsp;&nbsp;&nbsp;&nbsp;</span><span id="s2-locale"></span></div>
+      <div><span class="s2-dim">Viewport:&nbsp;&nbsp;</span><span id="s2-vp"></span></div>
+      <div><span class="s2-dim">Online:&nbsp;&nbsp;&nbsp;&nbsp;</span><span id="s2-online"></span></div>
+      <div class="s2-log">
+        <div><span class="s2-dim">// SUBSYS_ACCESS_GATE</span> <span style="letter-spacing:.04em;color:rgba(0,0,0,0.3)">················</span> LOG</div>
+        <div id="s2-l1" style="opacity:0">[EXEC] HANDSHAKE · VERIFYING_</div>
+        <div id="s2-l2" style="opacity:0">
+          <span class="s2-log-ok">[00] PERMIT</span>
+        </div>
+        <div id="s2-l3" style="opacity:0">CLASS:OBSERVER · MODE:READ-ONLY · CH:OPEN</div>
+      </div>
+    </div>
+
+    <!-- Center hex -->
+    <div id="hex-wrap">
+      <div id="hex-label">VERIFY·FIELD</div>
+      <svg width="440" height="440" viewBox="-220 -220 440 440">
+        <!-- outer hex -->
+        <polygon points="0,-190 165,-95 165,95 0,190 -165,95 -165,-95" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1" stroke-dasharray="8 6"/>
+        <!-- mid hex -->
+        <polygon points="0,-130 113,-65 113,65 0,130 -113,65 -113,-65" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1" stroke-dasharray="6 5"/>
+        <!-- inner hex -->
+        <polygon points="0,-80 69,-40 69,40 0,80 -69,40 -69,-40" fill="none" stroke="rgba(0,0,0,0.12)" stroke-width="1"/>
+        <!-- spinning rings -->
+        <circle r="60" fill="none" stroke="rgba(0,0,0,0.08)" stroke-width=".8" stroke-dasharray="6 5"
+          style="animation:spin 10s linear infinite"/>
+        <circle r="40" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width=".6"
+          style="animation:spinr 7s linear infinite"/>
+        <!-- Cardinal ticks -->
+        <g stroke="rgba(0,0,0,0.2)" stroke-width="1">
+          <line x1="0" y1="-195" x2="0" y2="-180"/>
+          <line x1="0" y1="180" x2="0" y2="195"/>
+          <line x1="-195" y1="0" x2="-180" y2="0"/>
+          <line x1="180" y1="0" x2="195" y2="0"/>
+        </g>
+        <!-- diagonal ticks at hex corners -->
+        <g stroke="rgba(0,0,0,0.15)" stroke-width=".8">
+          <line x1="155" y1="-105" x2="143" y2="-98"/>
+          <line x1="155" y1="105" x2="143" y2="98"/>
+          <line x1="-155" y1="-105" x2="-143" y2="-98"/>
+          <line x1="-155" y1="105" x2="-143" y2="98"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right: Progress ring -->
+    <div id="ring-wrap">
+      <div id="ring-sec">SEC·00</div>
+      <svg id="ring-svg" width="180" height="180" viewBox="-90 -90 180 180">
+        <circle class="track" r="75"/>
+        <circle class="fill" id="ring-fill" r="75"/>
+        <!-- 4 tick marks at cardinal points -->
+        <g stroke="rgba(0,0,0,0.25)" stroke-width="1.2">
+          <line x1="0" y1="-81" x2="0" y2="-70"/>
+          <line x1="81" y1="0" x2="70" y2="0"/>
+          <line x1="0" y1="81" x2="0" y2="70"/>
+          <line x1="-81" y1="0" x2="-70" y2="0"/>
+        </g>
+      </svg>
+      <div id="ring-label">
+        <div class="rl-main">LOADING</div>
+        <div class="rl-sub">WEBGL · 3D SCENE</div>
+        <div class="rl-ready" id="ring-ready">CANVAS READY</div>
+      </div>
+    </div>
+
+    <!-- Right scatter dots -->
+    <div id="s2-dots">
+      <div class="sd-row"><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+      <div class="sd-row"><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+      <div class="sd-row"><div class="sd"></div><div class="sd"></div></div>
+    </div>
+
+  </div>
+</div>
+
+<button id="replay" onclick="startIntro()">↺ REPLAY</button>
+
+<script>
+/* ── utils ── */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ── build radar ticks ── */
+(()=>{
+  const g = $('r-ticks');
+  for(let i=0;i<36;i++){
+    const a=i*10*Math.PI/180, r1=125, r2=i%9===0?112:i%3===0?118:122;
+    const x1=Math.sin(a)*r1,y1=-Math.cos(a)*r1,x2=Math.sin(a)*r2,y2=-Math.cos(a)*r2;
+    const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+    ln.setAttribute('x1',x1);ln.setAttribute('y1',y1);ln.setAttribute('x2',x2);ln.setAttribute('y2',y2);
+    ln.setAttribute('stroke',`rgba(0,0,0,${i%9===0?0.25:i%3===0?0.15:0.08})`);
+    ln.setAttribute('stroke-width',i%9===0?'1.2':'0.6');
+    g.appendChild(ln);
+  }
+})();
+
+/* ── build loading grid ── */
+const gridEl = $('s2-grid');
+for(let r=0;r<5;r++){
+  for(let c=0;c<8;c++){
+    const d=document.createElement('div');d.className='sg';d.id=`sg${r*8+c}`;gridEl.appendChild(d);
+  }
+}
+
+/* ── build bars ── */
+const bsvg=$('bars-svg');
+for(let i=0;i<12;i++){
+  const x=i*16+4,w=12;
+  const h=8+Math.random()*70,y=100-h;
+  const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',w);rect.setAttribute('height',h);
+  rect.setAttribute('fill','none');rect.setAttribute('stroke','rgba(0,0,0,0.2)');rect.setAttribute('stroke-width','0.8');
+  bsvg.appendChild(rect);
+  // fill bar
+  const fill=document.createElementNS('http://www.w3.org/2000/svg','rect');
+  fill.id=`bar${i}`;fill.setAttribute('x',x+1);fill.setAttribute('y',y+1);
+  fill.setAttribute('width',w-2);fill.setAttribute('height',h-2);
+  fill.setAttribute('fill','rgba(0,0,0,0.12)');
+  bsvg.appendChild(fill);
+}
+
+/* ── type out ── */
+async function typeOut(el,txt,spd=38){
+  el.textContent='';
+  for(const ch of txt){el.textContent+=ch;await sleep(spd);}
+}
+
+/* ── trace text data ── */
+const traceA=[
+  'ORIGIN: UNRESOLVED CLUSTER · BEARING 127.4° · ALT — · RANGE EST 4.200 KM ···',
+  'SNR: 18.2 DB · JITTER 1.8MS · PHASE NOISE -94 DBC/HZ · DRIFT WITHIN TOL ···',
+  'PACKET:// SYNC WORD 0XA91T · FRAME 18492 · SEQ ADMIT 0X00FA · CRC PASS ····',
+  'CHRONO_DAEMON: LISTENING · PORT 0X4C1A · SOCKET RAW · RCVBUF 64K · QDEPTH 0',
+  'LOCK: PENDING · CH-03 OPEN · WINDOW 4096 · ACK WAIT 12MS · RETRY 0 · LOSS 0%',
+  'RX:// LANE-0 ACTIVE · LANE-1 STANDBY · INTERLEAVE 4 · SYMBOL RATE 2.4MSPS ···',
+  'DSP:// FILTER BANK OK · FFT 1024 · BIN 418 · PEAK -12.4DBFS · AGC HOLD ·····',
+  'TIME:// UTC+00 SYNC · STRATUM 2 · OFFSET +0.8MS · LEAP 0 · DRIFT COMP ON ···',
+];
+const traceB=[
+  'DRV:// VIEWPORT MAP ACTIVE · DPR 2.0 · LAYER-Z[10050] · 0 LIT QUEUE 0 · VSYNC',
+  'AUTH:// HANDSHAKE STANDBY · NONCE 0X8C41A92 · TTL 5001 · CERT PENDING · KEX',
+  'SYS:// HEAP 72% · THREADS 09 · FD 24 · WATCHDOG ARMED · UPTIME 00:14:22 · OK',
+  'NET:// PING 14MS · ROUTE STABLE · GW 10.0.0.1 · MTU 1500 · LOSS 0.0% · QOS',
+  'IO:// READ 2.1MB/S · WRITE 0.4MS/G · IOPS 418 · QUEUE 2 · LAT 0.8MS',
+  'GPU:// CONTEXT OK · DRAW CALLS 418 · TRI 12K · SHADER HOT 3 · VRAM 18%',
+  'PROC:// MAIN 12% · RENDER 6% · AUDIO 0% · IDLE 80% · THROTTLE OFF',
+  'EVT:// QUEUE 0 · DISPATCH 4182 · LISTENER 24 · BUBBLE 0 · CAPTURE 0',
+];
+const traceC=[
+  'BUF:// RING-07 FLUSH COMPLETE · HEAD 0X2F4 · TAIL 0X2F4 · OFLOW 0 · LAT 0.4MS',
+  'HEX DUMP // OFFSET 0X4000 ··················',
+  '0X4000  FF 13 00 A1 08 C3 22 00',
+  '0X4010  00 18 4A 91 FA 00 00 00',
+  '0X4020  41 43 43 45 53 53 5F 47',
+  '0X4030  41 54 45 00 00 00 00 00',
+  'ASM:// OP 4182 · REG AX 0X00FA · BX 0X4C1A · CX 0X1000 · FLAGS ZF|CF ···',
+  'LINK:// PEER — · MAC — · VLAN 0 · MTU 1500 · ARP PENDING · DHCP ACK ···',
+  'FLOW:// WINDOW 4096 · CWND 2048 · RTT 14MS · RTO 120MS · SACK ON ·······',
+];
+
+function buildTraceLines(el,lines){
+  el.innerHTML='';
+  lines.forEach(l=>{
+    const d=document.createElement('div');
+    d.style.cssText='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+    d.textContent=l;
+    el.appendChild(d);
+  });
+}
+
+/* ── animate bars ── */
+let barTimer;
+function startBars(){
+  barTimer=setInterval(()=>{
+    for(let i=0;i<12;i++){
+      const b=$(`bar${i}`);if(!b)continue;
+      const h=6+Math.random()*60;
+      b.setAttribute('height',h);b.setAttribute('y',97-h);
+    }
+  },600);
+}
+function stopBars(){clearInterval(barTimer);}
+
+/* ── animate grid cells ── */
+let gridTimer;
+function startGrid(){
+  gridTimer=setInterval(()=>{
+    const idx=Math.floor(Math.random()*40);
+    const el=$(`sg${idx}`);if(!el)return;
+    el.classList.toggle('lit');
+  },120);
+}
+function stopGrid(){clearInterval(gridTimer);}
+
+/* ── ring counter ── */
+let secTimer;
+function startSec(){
+  let n=0;
+  secTimer=setInterval(()=>{
+    n++;$('ring-sec').textContent=`SEC·${String(n).padStart(2,'0')}`;
+  },500);
+}
+function stopSec(){clearInterval(secTimer);}
+
+/* ── show screen ── */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+/* ── MAIN SEQUENCE ── */
+async function startIntro(){
+  $('replay').style.display='none';
+
+  // reset
+  $('s1-cap-txt').textContent='';
+  $('s2-title-txt').textContent='';
+  $('s2-l1').style.opacity='0';$('s2-l2').style.opacity='0';
+  $('s2-l3').style.opacity='0';
+  $('ring-fill').style.strokeDashoffset='471';
+  $('ring-fill').style.transition='none';
+
+  show('s0');
+}
+
+document.getElementById('btn-on').addEventListener('click',()=>runAfterGate(true));
+document.getElementById('btn-off').addEventListener('click',()=>runAfterGate(false));
+
+async function runAfterGate(snd){
+  /* ── STAGE 1: INBOUND SIGNAL ── */
+  show('s1');
+  buildTraceLines($('ta-lines'),traceA);
+  buildTraceLines($('tb-lines'),traceB);
+  buildTraceLines($('tc-lines'),traceC);
+  startBars();
+
+  await sleep(200);
+  await typeOut($('s1-cap-txt'),'INBOUND SIGNAL DETECTED',42);
+  await sleep(1200);
+
+  stopBars();
+
+  /* ── STAGE 2: USER AUTH ── */
+  // fill client data
+  $('s2-locale').textContent=navigator.language||'en-US';
+  $('s2-vp').textContent=`${window.innerWidth}×${window.innerHeight}px · DPR ${(window.devicePixelRatio||1).toFixed(2)}`;
+  $('s2-online').textContent=`${navigator.onLine?'yes':'no'} · touch ${navigator.maxTouchPoints||0}`;
+
+  show('s2');
+  startGrid();
+  startSec();
+
+  // type title
+  await sleep(200);
+  await typeOut($('s2-title-txt'),'USER AUTHENTICATION',35);
+
+  // start ring progress
+  await sleep(80);
+  $('ring-fill').style.transition='stroke-dashoffset 2.8s cubic-bezier(.22,.9,.23,1)';
+  $('ring-fill').style.strokeDashoffset='0';
+
+  // log sequence
+  await sleep(600);
+  $('s2-l1').style.opacity='1';
+  await sleep(1200);
+  $('s2-l2').style.opacity='1';
+  await sleep(600);
+  $('s2-l3').style.opacity='1';
+
+  // wait for ring to finish
+  await sleep(1200);
+  stopGrid();
+  stopSec();
+
+  /* ── FADE OUT ── */
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:#dde0e8;z-index:800;opacity:0;transition:opacity .8s ease;';
+  document.body.appendChild(overlay);
+  await sleep(30);
+  overlay.style.opacity='1';
+  await sleep(850);
+
+  $('replay').style.display='block';
+  overlay.remove();
+  show('s0');
+}
+
+/* Boot */
+startIntro();
+</script>
+</body>
+</html>

@@ -102,19 +102,9 @@ export const projectXDetails = {
       tags: ['Product Design', 'Research', 'Operations', 'Hiring']
     },
     {
-      name: 'Find Me',
-      description: 'Local Business Location & Ordering App',
-      tags: ['Research', 'Operations', 'Hiring', 'Client Management', 'Testing & QA']
-    },
-    {
       name: 'AiDen',
       description: 'Building Next-gen AI Native OS & Consumer Product Ecosystem',
       tags: ['Research', 'Product Design']
-    },
-    {
-      name: 'Crisp • Clasp',
-      description: 'Different and Desi Indian Special Snacks Company',
-      tags: ['Research', 'Product Packaging Design']
     },
     {
       name: 'Viswakala',
